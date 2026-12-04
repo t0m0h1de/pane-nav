@@ -1,0 +1,37 @@
+id = "pane-nav"
+name = "pane-nav"
+version = "0.1.0"
+min_herdr_version = "0.7.0"
+description = "Ctrl+h/j/k/l across Vim/Neovim splits, herdr panes, tmux panes and Rex panes"
+platforms = ["linux", "macos"]
+
+# One action per direction. Bind each to a direct Ctrl chord in herdr's config.toml:
+#
+#   [[keys.command]]
+#   key = "ctrl+h"
+#   type = "plugin_action"
+#   command = "pane-nav.left"
+
+[[actions]]
+id = "left"
+title = "Navigate left (pane-nav)"
+contexts = ["global"]
+command = ["bash", "navigate.sh", "left"]
+
+[[actions]]
+id = "down"
+title = "Navigate down (pane-nav)"
+contexts = ["global"]
+command = ["bash", "navigate.sh", "down"]
+
+[[actions]]
+id = "up"
+title = "Navigate up (pane-nav)"
+contexts = ["global"]
+command = ["bash", "navigate.sh", "up"]
+
+[[actions]]
+id = "right"
+title = "Navigate right (pane-nav)"
+contexts = ["global"]
+command = ["bash", "navigate.sh", "right"]
