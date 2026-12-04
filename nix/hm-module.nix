@@ -43,12 +43,17 @@ in
   config = lib.mkIf cfg.enable (lib.mkMerge [
     { home.packages = [ cfg.package ]; }
 
+    # Read the snippets from the flake's source, not from the built package: reading a build
+    # output while evaluating (import from derivation) would need a builder for the target
+    # system, which breaks evaluating another system's configuration.
     (lib.mkIf cfg.tmux.enable {
-      programs.tmux.extraConfig = lib.mkAfter ("\n" + builtins.readFile cfg.package.tmuxConf);
+      programs.tmux.extraConfig = lib.mkAfter ("\n" + builtins.replaceStrings
+        [ "@PANE_NAV@" ] [ (lib.getExe cfg.package) ]
+        (builtins.readFile "${self}/tmux/pane-nav.tmux"));
     })
 
     (lib.optionalAttrs hasRex (lib.mkIf cfg.rex.enable {
-      programs.rex.config = lib.mkAfter (builtins.readFile cfg.package.rexKeys);
+      programs.rex.config = lib.mkAfter (builtins.readFile "${self}/rex/keys.lua");
     }))
 
     (lib.mkIf cfg.herdr.enable {
