@@ -1,0 +1,9 @@
+# Workflow の action は commit SHA で固定している。その SHA を新しい版に追従させる。
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    labels:
+      - dependencies
